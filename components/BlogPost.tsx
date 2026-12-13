@@ -13,7 +13,7 @@ const BlogPost = ({
 	publishedAt: string
 	summary: string
 	slug: string
-}): JSX.Element => {
+}): React.JSX.Element => {
 	const { colorMode } = useColorMode()
 	const secondaryTextColor = {
 		light: 'gray.700',
@@ -27,53 +27,54 @@ const BlogPost = ({
 
 	return (
 		<>
-			<NextLink href={`blog/${slug}`} passHref>
-				<Link w="100%" _hover={{ textDecoration: 'none' }}>
-					<Box
-						display="block"
+			<Link
+				as={NextLink}
+				href={`/blog/${slug}`}
+				w="100%"
+				_hover={{ textDecoration: 'none' }}
+			>
+				<Box
+					display="block"
+					width="100%"
+					border="1px solid"
+					borderColor={borderColor[colorMode]}
+					borderRadius={4}
+					p={4}
+				>
+					<Flex
 						width="100%"
-						border="1px solid"
-						borderColor={borderColor[colorMode]}
-						borderRadius={4}
-						p={4}
+						align="flex-start"
+						justifyContent="space-between"
+						flexDirection={['column', 'row']}
 					>
 						<Flex
-							width="100%"
+							flexDirection="column"
 							align="flex-start"
-							justifyContent="space-between"
-							flexDirection={['column', 'row']}
+							justifyContent="start"
+							width="100%"
 						>
-							<Flex
-								flexDirection="column"
-								align="flex-start"
-								justifyContent="start"
-								width="100%"
+							<Heading
+								size="md"
+								as="h3"
+								mb={1}
+								fontWeight="medium"
 							>
-								<Heading
-									size="md"
-									as="h3"
-									mb={1}
-									fontWeight="medium"
-								>
-									{title}
-								</Heading>
-							</Flex>
-
-							<Text
-								color="gray.500"
-								minWidth="140px"
-								textAlign={['left', 'right']}
-								mb={[4, 0]}
-							>
-								{format(parseISO(publishedAt), 'dd MMMM yyyy')}
-							</Text>
+								{title}
+							</Heading>
 						</Flex>
-						<Text color={secondaryTextColor[colorMode]}>
-							{summary}
+
+						<Text
+							color="gray.500"
+							minWidth="140px"
+							textAlign={['left', 'right']}
+							mb={[4, 0]}
+						>
+							{format(parseISO(publishedAt), 'dd MMMM yyyy')}
 						</Text>
-					</Box>
-				</Link>
-			</NextLink>
+					</Flex>
+					<Text color={secondaryTextColor[colorMode]}>{summary}</Text>
+				</Box>
+			</Link>
 			<Box mb={5}></Box>
 		</>
 	)

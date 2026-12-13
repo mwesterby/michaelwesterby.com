@@ -12,7 +12,7 @@ import {
 
 import Container from '../components/Container'
 
-export default function Index(): JSX.Element {
+export default function Index(): React.JSX.Element {
 	const colorMode = useColorMode().colorMode
 	const colorSecondary = {
 		light: 'gray.700',

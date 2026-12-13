@@ -20,7 +20,7 @@ const EducationCard = ({
 	degree: string
 	badge: string
 	children: React.ReactNode
-}): JSX.Element => {
+}): React.JSX.Element => {
 	const { colorMode } = useColorMode()
 	const colorSecondary = {
 		light: 'gray.700',
@@ -59,7 +59,10 @@ const EducationCard = ({
 						</Flex>
 					</Flex>
 				</Flex>
-				<Text color={colorSecondary[colorMode]}>{children}</Text>
+				{/* div rather than p, as children can contain paragraphs */}
+				<Text as="div" color={colorSecondary[colorMode]}>
+					{children}
+				</Text>
 			</Stack>
 		</Flex>
 	)

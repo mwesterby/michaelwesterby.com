@@ -5,7 +5,7 @@ import styled from '@emotion/styled'
 import DarkModeSwitch from './DarkModeSwitch'
 import { useRouter } from 'next/router'
 
-const NavigationBarItem = ({ path, name }): JSX.Element => {
+const NavigationBarItem = ({ path, name }): React.JSX.Element => {
 	const { colorMode } = useColorMode()
 	const router = useRouter()
 
@@ -15,23 +15,22 @@ const NavigationBarItem = ({ path, name }): JSX.Element => {
 	}
 
 	return (
-		<NextLink href={path} passHref>
-			<Button
-				as="a"
-				variant="ghost"
-				p={[2, 2, 4]}
-				mr={1}
-				backgroundColor={
-					router.pathname === path ? navHoverBg[colorMode] : null
-				}
-			>
-				{name}
-			</Button>
-		</NextLink>
+		<Button
+			as={NextLink}
+			href={path}
+			variant="ghost"
+			p={[2, 2, 4]}
+			mr={1}
+			backgroundColor={
+				router.pathname === path ? navHoverBg[colorMode] : null
+			}
+		>
+			{name}
+		</Button>
 	)
 }
 
-const NavigationBar = (): JSX.Element => {
+const NavigationBar = (): React.JSX.Element => {
 	const { colorMode } = useColorMode()
 
 	const bgColor = {
@@ -44,7 +43,9 @@ const NavigationBar = (): JSX.Element => {
 		z-index: 10;
 		top: 0;
 		backdrop-filter: saturate(180%) blur(20px);
-		transition: height 0.5s, line-height 0.5s;
+		transition:
+			height 0.5s,
+			line-height 0.5s;
 	`
 
 	return (

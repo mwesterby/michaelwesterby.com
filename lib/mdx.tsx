@@ -1,13 +1,14 @@
 import fs from 'fs'
 import matter from 'gray-matter'
-import mdxPrism from 'mdx-prism'
 import path from 'path'
 import readingTime from 'reading-time'
-import renderToString from 'next-mdx-remote/render-to-string'
+import { serialize } from 'next-mdx-remote/serialize'
+import type { MDXRemoteSerializeResult } from 'next-mdx-remote'
+import rehypeCodeTitles from 'rehype-code-titles'
+import rehypePrism from 'rehype-prism-plus'
+import rehypeSlug from 'rehype-slug'
 
-import MDXComponents from '../components/MDXComponents'
 import IBlogPost from '../interfaces/IBlogPost'
-import { MdxRemote } from 'next-mdx-remote/types'
 import IBlogPostPage from '../interfaces/IBlogPostPage'
 
 const root = process.cwd()
@@ -17,7 +18,7 @@ export const getFiles = async (type: string): Promise<string[]> => {
 }
 
 interface IFile {
-	mdxSource: MdxRemote.Source
+	mdxSource: MDXRemoteSerializeResult
 	frontMatter: IBlogPostPage
 }
 
@@ -30,15 +31,13 @@ export const getFileBySlug = async (
 		: fs.readFileSync(path.join(root, 'data', type, `${type}.mdx`), 'utf8')
 
 	const { data, content } = matter(source)
-	const mdxSource = await renderToString(content, {
-		components: MDXComponents,
+	const mdxSource = await serialize(content, {
 		mdxOptions: {
-			remarkPlugins: [
-				require('remark-autolink-headings'),
-				require('remark-slug'),
-				require('remark-code-titles'),
+			rehypePlugins: [
+				rehypeSlug,
+				rehypeCodeTitles,
+				[rehypePrism, { ignoreMissing: true }],
 			],
-			rehypePlugins: [mdxPrism],
 		},
 	})
 

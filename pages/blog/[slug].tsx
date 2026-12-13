@@ -1,9 +1,8 @@
-import hydrate from 'next-mdx-remote/hydrate'
+import { MDXRemote, type MDXRemoteSerializeResult } from 'next-mdx-remote'
 import { getFiles, getFileBySlug } from '../../lib/mdx'
 import { GetStaticPaths, GetStaticProps } from 'next'
 import BlogLayout from '../../layouts/blog'
 import MDXComponents from '../../components/MDXComponents'
-import { MdxRemote } from 'next-mdx-remote/types'
 
 import IBlogPostPage from '../../interfaces/IBlogPostPage'
 
@@ -11,14 +10,14 @@ export default function Blog({
 	mdxSource,
 	frontMatter,
 }: {
-	mdxSource: MdxRemote.Source
+	mdxSource: MDXRemoteSerializeResult
 	frontMatter: IBlogPostPage
-}): JSX.Element {
-	const content = hydrate(mdxSource, {
-		components: MDXComponents,
-	})
-
-	return <BlogLayout frontMatter={frontMatter}>{content}</BlogLayout>
+}): React.JSX.Element {
+	return (
+		<BlogLayout frontMatter={frontMatter}>
+			<MDXRemote {...mdxSource} components={MDXComponents} />
+		</BlogLayout>
+	)
 }
 
 export const getStaticPaths: GetStaticPaths = async () => {

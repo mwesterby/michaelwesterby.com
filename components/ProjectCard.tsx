@@ -1,7 +1,8 @@
 import React, { useState } from 'react'
 import {
 	Flex,
-	Link,
+	LinkBox,
+	LinkOverlay,
 	Heading,
 	Text,
 	Stack,
@@ -17,7 +18,7 @@ const ProjectCard = ({
 	title: string
 	children: React.ReactNode
 	href: string
-}): JSX.Element => {
+}): React.JSX.Element => {
 	const { colorMode } = useColorMode()
 	const borderColor = {
 		light: 'gray.200',
@@ -36,10 +37,9 @@ const ProjectCard = ({
 	const [opacity, setOpacity] = useState(0)
 
 	return (
-		<Link
-			href={href}
-			title={title}
-			isExternal
+		// LinkBox makes the whole card clickable while still allowing links
+		// inside the description (nested <a> tags are invalid HTML)
+		<LinkBox
 			_hover={{
 				boxShadow: boxShadowColor[colorMode],
 				textDecoration: 'none',
@@ -58,7 +58,9 @@ const ProjectCard = ({
 				<Stack>
 					<Flex justify="space-between">
 						<Heading as="h4" size="md" fontWeight="bold">
-							{title}
+							<LinkOverlay href={href} title={title} isExternal>
+								{title}
+							</LinkOverlay>
 						</Heading>
 						<ExternalLinkIcon
 							color={colorSecondary[colorMode]}
@@ -69,7 +71,7 @@ const ProjectCard = ({
 					<Text color={colorSecondary[colorMode]}>{children}</Text>
 				</Stack>
 			</Flex>
-		</Link>
+		</LinkBox>
 	)
 }
 
