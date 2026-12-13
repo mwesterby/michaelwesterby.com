@@ -18,7 +18,11 @@ import { SearchIcon } from '@chakra-ui/icons'
 import IBlogPost from '../interfaces/IBlogPost'
 import { GetStaticProps } from 'next'
 
-export default function Blog({ posts }: { posts: IBlogPost[] }): JSX.Element {
+export default function Blog({
+	posts,
+}: {
+	posts: IBlogPost[]
+}): React.JSX.Element {
 	const [searchValue, setSearchValue] = useState('')
 
 	const filteredBlogPosts = posts
@@ -78,7 +82,7 @@ export default function Blog({ posts }: { posts: IBlogPost[] }): JSX.Element {
 						{!filteredBlogPosts.length && 'No posts found :('}
 						{filteredBlogPosts.map(
 							(
-								frontMatter: JSX.IntrinsicAttributes & {
+								frontMatter: React.JSX.IntrinsicAttributes & {
 									title: string
 									publishedAt: string
 									summary: string

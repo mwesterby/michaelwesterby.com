@@ -14,7 +14,7 @@ import Container from '../components/Container'
 import ProjectCard from '../components/ProjectCard'
 import FeaturedProjectCard from '../components/FeaturedProjectCard'
 
-const Projects = (): JSX.Element => {
+const Projects = (): React.JSX.Element => {
 	const { colorMode } = useColorMode()
 
 	const colorSecondary = {

@@ -13,7 +13,7 @@ import {
 import Container from '../components/Container'
 import EducationCard from '../components/EducationCard'
 
-export default function CV(): JSX.Element {
+export default function CV(): React.JSX.Element {
 	const { colorMode } = useColorMode()
 	const textColor = {
 		light: 'gray.700',

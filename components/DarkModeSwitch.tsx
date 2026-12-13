@@ -1,7 +1,7 @@
 import { useColorMode, IconButton } from '@chakra-ui/react'
 import { SunIcon, MoonIcon } from '@chakra-ui/icons'
 
-const DarkModeSwitch = (): JSX.Element => {
+const DarkModeSwitch = (): React.JSX.Element => {
 	const { colorMode, toggleColorMode } = useColorMode()
 	const iconColor = {
 		light: 'black',

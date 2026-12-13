@@ -1,9 +1,5 @@
 import type { AppProps } from 'next/app'
-import {
-	ChakraProvider,
-	ColorModeProvider,
-	useColorMode,
-} from '@chakra-ui/react'
+import { ChakraProvider, useColorMode } from '@chakra-ui/react'
 import customTheme from '../styles/theme'
 import { Global, css } from '@emotion/react'
 import { prismLightTheme, prismDarkTheme } from '../styles/prism'
@@ -32,9 +28,9 @@ const GlobalStyle = ({ children }: { children: React.ReactNode }) => {
 						display: flex;
 						flex-direction: column;
 						min-height: 100vh;
-						background: ${colorMode === 'light'
-							? 'white'
-							: '#171717'};
+						background: ${
+							colorMode === 'light' ? 'white' : '#171717'
+						};
 					}
 				`}
 			/>
@@ -43,19 +39,12 @@ const GlobalStyle = ({ children }: { children: React.ReactNode }) => {
 	)
 }
 
-function MyApp({ Component, pageProps }: AppProps): JSX.Element {
+function MyApp({ Component, pageProps }: AppProps): React.JSX.Element {
 	return (
 		<ChakraProvider resetCSS theme={customTheme}>
-			<ColorModeProvider
-				options={{
-					initialColorMode: 'light',
-					useSystemColorMode: true,
-				}}
-			>
-				<GlobalStyle>
-					<Component {...pageProps} />
-				</GlobalStyle>
-			</ColorModeProvider>
+			<GlobalStyle>
+				<Component {...pageProps} />
+			</GlobalStyle>
 		</ChakraProvider>
 	)
 }

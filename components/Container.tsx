@@ -7,7 +7,7 @@ const Container = ({
 	children,
 }: {
 	children: React.ReactNode
-}): JSX.Element => {
+}): React.JSX.Element => {
 	const { colorMode } = useColorMode()
 	const bgColor = {
 		light: 'white',

@@ -69,7 +69,7 @@ type CustomLinkProps = {
 	children?: React.ReactNode
 }
 
-const CustomLink = (props: CustomLinkProps): JSX.Element => {
+const CustomLink = (props: CustomLinkProps): React.JSX.Element => {
 	const { colorMode } = useColorMode()
 	const color = {
 		light: 'blue.500',
@@ -81,17 +81,13 @@ const CustomLink = (props: CustomLinkProps): JSX.Element => {
 		href && (href.startsWith('/') || href.startsWith('#'))
 
 	if (isInternalLink) {
-		return (
-			<NextLink href={href} passHref>
-				<Link color={color[colorMode]} {...props} />
-			</NextLink>
-		)
+		return <Link as={NextLink} color={color[colorMode]} {...props} />
 	}
 
 	return <Link color={color[colorMode]} isExternal {...props} />
 }
 
-const Quote = (props: { children?: React.ReactNode }): JSX.Element => {
+const Quote = (props: { children?: React.ReactNode }): React.JSX.Element => {
 	const { colorMode } = useColorMode()
 	const bgColor = {
 		light: 'blue.50',
@@ -116,7 +112,7 @@ const Quote = (props: { children?: React.ReactNode }): JSX.Element => {
 	)
 }
 
-const Hr = (): JSX.Element => {
+const Hr = (): React.JSX.Element => {
 	const { colorMode } = useColorMode()
 	const borderColor = {
 		light: 'gray.200',
@@ -126,51 +122,66 @@ const Hr = (): JSX.Element => {
 	return <Divider borderColor={borderColor[colorMode]} my={4} w="100%" />
 }
 
-const Heading1 = (props: { children?: React.ReactNode }): JSX.Element => {
+const Heading1 = (props: { children?: React.ReactNode }): React.JSX.Element => {
 	return <Heading as="h1" size="xl" my={4} {...props} />
 }
 
-const Heading2 = (props: { children?: React.ReactNode }): JSX.Element => {
+const Heading2 = (props: { children?: React.ReactNode }): React.JSX.Element => {
 	return <DocsHeading as="h2" size="lg" fontWeight="bold" {...props} />
 }
 
-const Heading3 = (props: { children?: React.ReactNode }): JSX.Element => {
+const Heading3 = (props: { children?: React.ReactNode }): React.JSX.Element => {
 	return <DocsHeading as="h3" size="md" fontWeight="bold" {...props} />
 }
 
-const Heading4 = (props: { children?: React.ReactNode }): JSX.Element => {
+const Heading4 = (props: { children?: React.ReactNode }): React.JSX.Element => {
 	return <DocsHeading as="h4" size="sm" fontWeight="bold" {...props} />
 }
 
-const Heading5 = (props: { children?: React.ReactNode }): JSX.Element => {
+const Heading5 = (props: { children?: React.ReactNode }): React.JSX.Element => {
 	return <DocsHeading as="h5" size="sm" fontWeight="bold" {...props} />
 }
 
-const Heading6 = (props: { children?: React.ReactNode }): JSX.Element => {
+const Heading6 = (props: { children?: React.ReactNode }): React.JSX.Element => {
 	return <DocsHeading as="h6" size="xs" fontWeight="bold" {...props} />
 }
 
-const InlineCode = (props: { children?: React.ReactNode }): JSX.Element => {
+const InlineCode = (props: {
+	children?: React.ReactNode
+	className?: string
+}): React.JSX.Element => {
+	// MDX uses `code` for both inline code and fenced code blocks. Code blocks
+	// have a `language-*` class from rehype-prism-plus and are styled by the
+	// Prism theme, so only style inline code with Chakra.
+	if (props.className?.includes('language-')) {
+		return <code {...props} />
+	}
 	return <Code colorScheme="gray" fontSize="0.84em" {...props} />
 }
 
-const Br = (props: { children?: React.ReactNode }): JSX.Element => {
+const Br = (props: { children?: React.ReactNode }): React.JSX.Element => {
 	return <Box height="24px" {...props} />
 }
 
-const Paragraph = (props: { children?: React.ReactNode }): JSX.Element => {
+const Paragraph = (props: {
+	children?: React.ReactNode
+}): React.JSX.Element => {
 	return <Text as="p" mt={0} lineHeight="tall" {...props} />
 }
 
-const UnorderedList = (props: { children?: React.ReactNode }): JSX.Element => {
+const UnorderedList = (props: {
+	children?: React.ReactNode
+}): React.JSX.Element => {
 	return <Box as="ul" pt={2} pl={4} ml={2} {...props} />
 }
 
-const OrderedList = (props: { children?: React.ReactNode }): JSX.Element => {
+const OrderedList = (props: {
+	children?: React.ReactNode
+}): React.JSX.Element => {
 	return <Box as="ol" pt={2} pl={4} ml={2} {...props} />
 }
 
-const ListItem = (props: { children?: React.ReactNode }): JSX.Element => {
+const ListItem = (props: { children?: React.ReactNode }): React.JSX.Element => {
 	return <Box as="li" pb={1} {...props} />
 }
 
@@ -179,7 +190,7 @@ const ImageModal = (props: {
 	alt: string
 	src: string
 	title?: string
-}): JSX.Element => {
+}): React.JSX.Element => {
 	const { isOpen, onOpen, onClose } = useDisclosure()
 	const { colorMode } = useColorMode()
 	const colorSecondary = {
@@ -220,7 +231,7 @@ const MDXComponents = {
 	h4: Heading4,
 	h5: Heading5,
 	h6: Heading6,
-	inlineCode: InlineCode,
+	code: InlineCode,
 	br: Br,
 	hr: Hr,
 	a: CustomLink,

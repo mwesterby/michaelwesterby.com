@@ -1,6 +1,11 @@
 import { extendTheme } from '@chakra-ui/react'
 import { theme as chakraTheme } from '@chakra-ui/react'
-import { createBreakpoints } from '@chakra-ui/theme-tools'
+
+const config = {
+	// Follow the OS light/dark preference until the user toggles it
+	initialColorMode: 'system',
+	useSystemColorMode: true,
+}
 
 const fonts = {
 	...chakraTheme.fonts,
@@ -8,15 +13,16 @@ const fonts = {
 	heading: `Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"`,
 }
 
-const breakpoints = createBreakpoints({
+const breakpoints = {
+	base: '0em',
 	sm: '40em',
 	md: '52em',
 	lg: '64em',
 	xl: '100em',
-})
+}
 
 const overrides = {
-	...chakraTheme,
+	config,
 	fonts,
 	breakpoints,
 	fontWeights: {

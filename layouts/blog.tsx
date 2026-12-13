@@ -22,7 +22,7 @@ export default function BlogLayout({
 }: {
 	children: React.ReactNode
 	frontMatter: IBlogPostPage
-}): JSX.Element {
+}): React.JSX.Element {
 	const { colorMode } = useColorMode()
 	const textColor = {
 		light: 'gray.700',
@@ -36,7 +36,16 @@ export default function BlogLayout({
 			</Head>
 			<Stack
 				as="article"
-				spacing={8}
+				// Chakra v1's Stack spacing overrode child margins, which the MDX
+				// components rely on. v2 uses `gap` instead, so restore v1's behaviour.
+				spacing={0}
+				sx={{
+					'& > *:not(style) ~ *:not(style)': {
+						mt: 8,
+						mb: 0,
+						mx: 0,
+					},
+				}}
 				justifyContent="center"
 				alignItems="flex-start"
 				m="0 auto 4rem auto"
@@ -89,9 +98,9 @@ export default function BlogLayout({
 				</Flex>
 				{children}
 
-				<NextLink href="/blog" passHref>
-					<Button leftIcon={<FiChevronLeft />}>Back to posts</Button>
-				</NextLink>
+				<Button as={NextLink} href="/blog" leftIcon={<FiChevronLeft />}>
+					Back to posts
+				</Button>
 			</Stack>
 		</Container>
 	)
