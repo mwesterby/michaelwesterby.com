@@ -9,10 +9,17 @@ My personal website, built on top of the Chakra UI and Next.js [Quickstart Tutor
 1. Clone the repo:
 
 ```sh
-git@github.com:mwesterby/michaelwesterby.com.git
+git clone git@github.com:mwesterby/michaelwesterby.com.git
 ```
 
-2. Then install the node packages:
+2. Install the Node.js version from `.nvmrc` using [nvm](https://github.com/nvm-sh/nvm):
+
+```sh
+nvm install
+nvm use
+```
+
+3. Then install the node packages:
 
 ```sh
 npm install
@@ -27,3 +34,11 @@ npm run dev
 ```
 
 > Once running, you'll be able to access the server on http://localhost:3000.
+
+## Other Commands
+
+| Command                       | Description                        |
+| ----------------------------- | ---------------------------------- |
+| `npm run build` / `npm start` | Build and serve a production build |
+| `npm run lint`                | Lint the code with ESLint          |
+| `npm run format`              | Format the code with Prettier      |
